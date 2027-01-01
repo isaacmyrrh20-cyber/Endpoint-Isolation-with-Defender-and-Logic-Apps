@@ -29,7 +29,7 @@ Then I ran the playbook on an EICAR alert left over from earlier testing. I clic
 
 | Time (UTC) | |
 |---|---|
-| 30 Dec, 13:24 | First run, rejected |
+| 13:24 | First run, rejected |
 | 13:30 | Second run, approval email arrives |
 | 13:32 | Approved, isolation request sent to Defender |
 | 13:34 | Laptop isolated |
@@ -41,21 +41,19 @@ Then I ran the playbook on an EICAR alert left over from earlier testing. I clic
 
 Those first runs were started by hand. I then added the automation rule, fixed the problem described below, and tested it again:
 
-| Time (UTC) | |
+| Test | What happened |
 |---|---|
-| 31 Dec, 23:07 | The rule starts the playbook for the first time, and it fails |
-| 1 Jan, 02:24 | I send the same alert through the fixed playbook, and the approval email arrives |
-| 02:27 | Approved, and the isolation request goes to Defender |
-| 02:29 | Defender shows the laptop as isolated |
-| 03:09 | New test file downloaded. The approval email arrives in the same minute, without me starting anything |
+| First automatic run | The rule starts the playbook, and the playbook fails |
+| Same alert, fixed playbook | The approval email arrives. I click Approve, the isolation request goes out within seconds, and Defender shows the laptop as isolated about two minutes later |
+| New test file | The approval email arrives in the same minute, without me starting anything |
 
 ![The approval email](images/approval-email.png)
 
-*The email from the 03:09 run. "Phonzy" is the name Defender gave one of the zipped EICAR test files, so this is still the harmless test.*
+*The email from the last test. "Phonzy" is the name Defender gave one of the zipped EICAR test files, so this is still the harmless test.*
 
 ![The playbook run](images/playbook-run.png)
 
-*The 02:24 re-run of the failed alert. The isolate step ran because I clicked Approve.*
+*The re-run of the failed alert. The isolate step ran because I clicked Approve.*
 
 ![The laptop isolated in Defender](images/laptop-isolated.png)
 
